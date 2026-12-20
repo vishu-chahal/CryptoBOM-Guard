@@ -1,0 +1,6 @@
+# Generated scanner output
+findings.json
+
+# Python cache files
+__pycache__/
+*.pyc
