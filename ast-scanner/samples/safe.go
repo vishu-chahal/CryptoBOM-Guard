@@ -1,0 +1,1 @@
+block, _ := aes.NewCipher(key)
