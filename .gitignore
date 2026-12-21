@@ -4,3 +4,5 @@ findings.json
 # Python cache files
 __pycache__/
 *.pyc
+
+binary_findings.json
