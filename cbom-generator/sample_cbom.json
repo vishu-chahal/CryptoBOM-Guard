@@ -1,0 +1,276 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:aa6a1641-b28a-40a6-a7e8-5573b4810d9f",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-22T08:30:44.249030+00:00",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "CryptoBOM-Guard",
+          "version": "0.1.0"
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/aes",
+      "name": "AES",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "block-cipher",
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "generic",
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt"
+          ]
+        },
+        "oid": "2.16.840.1.101.3.4.1"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "ast-scanner\\samples\\safe.go",
+            "additionalContext": "Safe if key is 256-bit",
+            "line": 1
+          },
+          {
+            "location": "binary-scanner\\samples\\modern_app.bin",
+            "additionalContext": "AES lookup table found",
+            "offset": 64
+          },
+          {
+            "location": "binary-scanner\\samples\\modern_app.bin",
+            "additionalContext": "Calls OpenSSL AES-256",
+            "offset": 136
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "cryptobom-guard:risk",
+          "value": "LOW"
+        },
+        {
+          "name": "cryptobom-guard:findings",
+          "value": "3"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/des",
+      "name": "DES",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "block-cipher",
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "generic",
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt"
+          ],
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.3.14.3.2.7"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "ast-scanner\\samples\\payments.java",
+            "additionalContext": "Short key, can be brute-forced",
+            "line": 1
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "cryptobom-guard:risk",
+          "value": "HIGH"
+        },
+        {
+          "name": "cryptobom-guard:findings",
+          "value": "1"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/md5",
+      "name": "MD5",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "generic",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.113549.2.5"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "ast-scanner\\samples\\login.py",
+            "additionalContext": "Broken hash, collisions are easy",
+            "line": 5
+          },
+          {
+            "location": "binary-scanner\\samples\\legacy_app.bin",
+            "additionalContext": "MD5 round constants found",
+            "offset": 64
+          },
+          {
+            "location": "binary-scanner\\samples\\legacy_app.bin",
+            "additionalContext": "Calls OpenSSL MD5",
+            "offset": 211
+          },
+          {
+            "location": "binary-scanner\\samples\\legacy_app.bin",
+            "additionalContext": "Calls OpenSSL MD5",
+            "offset": 219
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "cryptobom-guard:risk",
+          "value": "HIGH"
+        },
+        {
+          "name": "cryptobom-guard:findings",
+          "value": "4"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/rsa",
+      "name": "RSA",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke",
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "generic",
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "ast-scanner\\samples\\login.py",
+            "additionalContext": "RSA-1024 is too short, also quantum-vulnerable",
+            "line": 7
+          },
+          {
+            "location": "binary-scanner\\samples\\legacy_app.bin",
+            "additionalContext": "RSA identifier found, quantum-vulnerable",
+            "offset": 136
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "cryptobom-guard:risk",
+          "value": "HIGH"
+        },
+        {
+          "name": "cryptobom-guard:findings",
+          "value": "2"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/sha-1",
+      "name": "SHA-1",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "generic",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.3.14.3.2.26"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "ast-scanner\\samples\\payments.java",
+            "additionalContext": "Deprecated hash, collision attacks exist",
+            "line": 2
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "cryptobom-guard:risk",
+          "value": "HIGH"
+        },
+        {
+          "name": "cryptobom-guard:findings",
+          "value": "1"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/sha-256",
+      "name": "SHA-256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "generic",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "nistQuantumSecurityLevel": 2
+        },
+        "oid": "2.16.840.1.101.3.4.2.1"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "ast-scanner\\samples\\comment_only.py",
+            "additionalContext": "Safe for hashing today",
+            "line": 9
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "cryptobom-guard:risk",
+          "value": "LOW"
+        },
+        {
+          "name": "cryptobom-guard:findings",
+          "value": "1"
+        }
+      ]
+    }
+  ]
+}
