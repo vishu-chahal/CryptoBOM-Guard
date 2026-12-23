@@ -18,15 +18,20 @@ ALGO_INFO = {
     "SHA-256": ("LOW",    "Safe for hashing today"),
 }
 
+# NB_L / NB_R mean "not part of a bigger word". Unlike \b, an underscore counts
+# as a separator here, so EVP_des_ede3_cbc, EVP_rc4 and RSA_generate_key match.
+NB_L = r"(?<![a-z0-9])"
+NB_R = r"(?![a-z0-9])"
+
 # Regex rules, used for Java / Go / C++ / JS files
 REGEX_RULES = {
     "MD5":   r"md5",
-    "SHA-1": r"sha-?1\b",
-    "DES":   r"\bdes\b|desede",
-    "RC4":   r"\brc4\b|arc4",
-    "RSA":   r"\brsa\b",
-    "ECC":   r"\becc\b|ecdsa|ecdh",
-    "AES":   r"\baes\b",
+    "SHA-1": NB_L + r"sha-?1" + NB_R,
+    "DES":   NB_L + r"(?:des|3des|desede)" + NB_R,
+    "RC4":   NB_L + r"(?:rc4|arc4)" + NB_R,
+    "RSA":   NB_L + r"rsa" + NB_R,
+    "ECC":   NB_L + r"(?:ecc|ecdsa|ecdh)" + NB_R,
+    "AES":   NB_L + r"aes" + NB_R,
 }
 
 # AST rules, used for Python files: function call -> algorithm
@@ -45,7 +50,12 @@ PY_CALLS = {
 # for hashlib.new("md5") style calls
 HASH_NAMES = {"md5": "MD5", "sha1": "SHA-1", "sha256": "SHA-256"}
 
-KEY_SIZE = re.compile(r"(?:generate\(|key_?size\s*=\s*|initialize\()\s*(\d{3,4})", re.I)
+# key size written as generate(1024), generate_key(1024), keysize = 1024,
+# initialize(1024) or modulusLength: 1024
+KEY_SIZE = re.compile(
+    r"(?:generate\w*\(|key_?size\s*[=:]\s*|initialize\(|modulus_?length\s*[=:]\s*)\s*(\d{3,4})",
+    re.I,
+)
 
 
 def make_finding(path, line, algo, key_size=None):
@@ -105,10 +115,16 @@ def scan_python(path, text):
 
 def scan_regex(path, text):
     findings = []
-    for line_no, line in enumerate(text.splitlines(), start=1):
+    lines = text.splitlines()
+    for line_no, line in enumerate(lines, start=1):
         for algo, pattern in REGEX_RULES.items():
             if re.search(pattern, line, re.I):
-                size = KEY_SIZE.search(line)
+                # for RSA the key size is often on one of the next lines
+                if algo == "RSA":
+                    window = "\n".join(lines[line_no - 1:line_no + 3])
+                else:
+                    window = line
+                size = KEY_SIZE.search(window)
                 key_size = int(size.group(1)) if size else None
                 findings.append(make_finding(path, line_no, algo, key_size))
     return findings

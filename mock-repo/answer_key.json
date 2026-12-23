@@ -1,0 +1,147 @@
+{
+  "expected": [
+    {
+      "file": "mock-repo/services/auth-service/login.py",
+      "algorithm": "MD5",
+      "risk": "HIGH"
+    },
+    {
+      "file": "mock-repo/services/auth-service/login.py",
+      "algorithm": "RSA",
+      "risk": "HIGH"
+    },
+    {
+      "file": "mock-repo/services/auth-service/login.py",
+      "algorithm": "SHA-1",
+      "risk": "HIGH"
+    },
+    {
+      "file": "mock-repo/services/auth-service/token_util.py",
+      "algorithm": "SHA-256",
+      "risk": "LOW"
+    },
+    {
+      "file": "mock-repo/services/payment-service/PaymentProcessor.java",
+      "algorithm": "DES",
+      "risk": "HIGH"
+    },
+    {
+      "file": "mock-repo/services/payment-service/PaymentProcessor.java",
+      "algorithm": "SHA-1",
+      "risk": "HIGH"
+    },
+    {
+      "file": "mock-repo/services/payment-service/PaymentProcessor.java",
+      "algorithm": "RSA",
+      "risk": "HIGH"
+    },
+    {
+      "file": "mock-repo/services/gateway/main.go",
+      "algorithm": "MD5",
+      "risk": "HIGH"
+    },
+    {
+      "file": "mock-repo/services/gateway/main.go",
+      "algorithm": "RC4",
+      "risk": "HIGH"
+    },
+    {
+      "file": "mock-repo/services/legacy-core/crypto_util.cpp",
+      "algorithm": "SHA-1",
+      "risk": "HIGH"
+    },
+    {
+      "file": "mock-repo/services/legacy-core/crypto_util.cpp",
+      "algorithm": "DES",
+      "risk": "HIGH"
+    },
+    {
+      "file": "mock-repo/services/legacy-core/crypto_util.cpp",
+      "algorithm": "RC4",
+      "risk": "HIGH"
+    },
+    {
+      "file": "mock-repo/services/legacy-core/crypto_util.cpp",
+      "algorithm": "RSA",
+      "risk": "HIGH"
+    },
+    {
+      "file": "mock-repo/services/web-client/checkout.js",
+      "algorithm": "MD5",
+      "risk": "HIGH"
+    },
+    {
+      "file": "mock-repo/services/web-client/checkout.js",
+      "algorithm": "RSA",
+      "risk": "HIGH"
+    },
+    {
+      "file": "mock-repo/services/web-client/checkout.js",
+      "algorithm": "AES",
+      "risk": "LOW"
+    },
+    {
+      "file": "mock-repo/services/safe-service/safe_hash.py",
+      "algorithm": "SHA-256",
+      "risk": "LOW"
+    },
+    {
+      "file": "mock-repo/services/safe-service/safe_hash.py",
+      "algorithm": "AES",
+      "risk": "LOW"
+    },
+    {
+      "file": "binary-scanner/samples/legacy_app.bin",
+      "algorithm": "MD5",
+      "risk": "HIGH"
+    },
+    {
+      "file": "binary-scanner/samples/legacy_app.bin",
+      "algorithm": "RSA",
+      "risk": "MEDIUM"
+    },
+    {
+      "file": "binary-scanner/samples/modern_app.bin",
+      "algorithm": "AES",
+      "risk": "LOW"
+    }
+  ],
+  "forbidden": [
+    {
+      "file": "mock-repo/services/auth-service/token_util.py",
+      "algorithm": "MD5"
+    },
+    {
+      "file": "mock-repo/services/auth-service/token_util.py",
+      "algorithm": "SHA-1"
+    },
+    {
+      "file": "mock-repo/services/auth-service/token_util.py",
+      "algorithm": "DES"
+    },
+    {
+      "file": "mock-repo/services/safe-service/safe_hash.py",
+      "algorithm": "MD5"
+    },
+    {
+      "file": "mock-repo/services/safe-service/safe_hash.py",
+      "algorithm": "SHA-1"
+    },
+    {
+      "file": "mock-repo/services/safe-service/safe_hash.py",
+      "algorithm": "DES"
+    },
+    {
+      "file": "mock-repo/services/safe-service/safe_hash.py",
+      "algorithm": "RC4"
+    },
+    {
+      "file": "binary-scanner/samples/modern_app.bin",
+      "algorithm": "MD5"
+    },
+    {
+      "file": "binary-scanner/samples/modern_app.bin",
+      "algorithm": "RSA"
+    }
+  ]
+}
