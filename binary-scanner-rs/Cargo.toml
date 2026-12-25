@@ -1,0 +1,11 @@
+[package]
+name = "binary-scanner-rs"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+flate2 = "1.1.11"
+memchr = "2.8.4"
+serde_json = "1.0.157"
+tar = "0.4.47"
+walkdir = "3.1.1"

@@ -9,3 +9,6 @@ binary_findings.json
 tls_findings.json
 ast-scanner-rs/target/
 findings_rust.json
+binary-scanner-rs/target/
+binary_findings_rust.json
+mock-repo/images/
