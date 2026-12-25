@@ -7,3 +7,5 @@ __pycache__/
 
 binary_findings.json
 tls_findings.json
+ast-scanner-rs/target/
+findings_rust.json

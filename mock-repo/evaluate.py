@@ -1,5 +1,6 @@
 import importlib.util
 import json
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -33,7 +34,12 @@ if __name__ == "__main__":
     key = json.loads((Path(__file__).parent / "answer_key.json").read_text(encoding="utf-8"))
 
     findings = []
-    findings += source.scan_folder(ROOT / "mock-repo" / "services")
+    if len(sys.argv) > 1:
+        # use findings produced by another scanner, for example the Rust one
+        findings += json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
+        print(f"Source findings loaded from {sys.argv[1]}")
+    else:
+        findings += source.scan_folder(ROOT / "mock-repo" / "services")
     findings += binary.scan_folder(ROOT / "binary-scanner" / "samples")
 
     print("EXPECTED FINDINGS")
