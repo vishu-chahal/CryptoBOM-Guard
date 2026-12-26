@@ -12,3 +12,6 @@ findings_rust.json
 binary-scanner-rs/target/
 binary_findings_rust.json
 mock-repo/images/
+tls-fingerprinter/go/*.exe
+tls_findings_go.json
+tls-fingerprinter/captures/
