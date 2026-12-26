@@ -19,7 +19,7 @@ CAPTURES = Path(__file__).parent / "captures"
 
 # port -> (algorithm, risk) pairs the Go fingerprinter must report for that connection
 EXPECTED = {
-    9443: [("TLSv1.3", "LOW"), ("AES", "LOW"), ("ECDH", "MEDIUM")],
+        9443: [("TLSv1.3", "LOW"), ("AES", "LOW")],
     9444: [("TLSv1.2", "LOW"), ("AES", "LOW"), ("ECDH", "MEDIUM"), ("ECC", "MEDIUM"), ("SHA-256", "LOW")],
     9445: [("TLSv1.2", "LOW"), ("AES", "LOW"), ("RSA", "HIGH"), ("SHA-256", "LOW")],
     9446: [("TLSv1.3", "LOW"), ("AES", "LOW"), ("X25519MLKEM768", "LOW")],

@@ -14,6 +14,95 @@ enum Lang {
     Js,
 }
 
+impl Lang {
+    fn name(self) -> &'static str {
+        match self {
+            Lang::Python => "python",
+            Lang::Java => "java",
+            Lang::Go => "go",
+            Lang::Cpp => "cpp",
+            Lang::Js => "javascript",
+        }
+    }
+}
+
+/// Is this imported module a known cryptographic library? Returns the library family.
+fn crypto_library(lang: Lang, module: &str) -> Option<&'static str> {
+    let has_prefix = |prefix: &str| module == prefix || module.starts_with(&format!("{prefix}."));
+    match lang {
+        Lang::Python => match module.split('.').next().unwrap_or("") {
+            "hashlib" => Some("hashlib"),
+            "hmac" => Some("hmac"),
+            "secrets" => Some("secrets"),
+            "ssl" => Some("ssl"),
+            "Crypto" | "Cryptodome" => Some("PyCryptodome"),
+            "cryptography" => Some("cryptography"),
+            "OpenSSL" => Some("pyOpenSSL"),
+            "nacl" => Some("PyNaCl"),
+            "bcrypt" => Some("bcrypt"),
+            "jwt" => Some("PyJWT"),
+            "paramiko" => Some("paramiko"),
+            _ => None,
+        },
+        Lang::Java => {
+            if has_prefix("javax.crypto") {
+                Some("Java JCA (javax.crypto)")
+            } else if has_prefix("java.security") {
+                Some("Java JCA (java.security)")
+            } else if has_prefix("javax.net.ssl") {
+                Some("Java JSSE")
+            } else if has_prefix("org.bouncycastle") {
+                Some("Bouncy Castle")
+            } else if has_prefix("com.google.crypto.tink") {
+                Some("Tink")
+            } else if has_prefix("org.apache.commons.codec") {
+                Some("Commons Codec")
+            } else {
+                None
+            }
+        }
+        Lang::Go => {
+            if module.starts_with("golang.org/x/crypto") {
+                Some("Go x/crypto")
+            } else if module == "crypto" || module.starts_with("crypto/") {
+                Some("Go standard crypto")
+            } else {
+                None
+            }
+        }
+        Lang::Cpp => {
+            if module.starts_with("openssl/") {
+                Some("OpenSSL")
+            } else if module.starts_with("sodium") {
+                Some("libsodium")
+            } else if module.starts_with("mbedtls/") {
+                Some("Mbed TLS")
+            } else if module.starts_with("gnutls/") {
+                Some("GnuTLS")
+            } else if module.starts_with("wolfssl/") {
+                Some("wolfSSL")
+            } else if module.starts_with("botan/") {
+                Some("Botan")
+            } else if module.starts_with("cryptopp/") {
+                Some("Crypto++")
+            } else {
+                None
+            }
+        }
+        Lang::Js => match module {
+            "crypto" | "node:crypto" => Some("Node.js crypto"),
+            "crypto-js" => Some("crypto-js"),
+            "bcrypt" | "bcryptjs" => Some("bcrypt"),
+            "jsonwebtoken" => Some("jsonwebtoken"),
+            "node-forge" => Some("node-forge"),
+            "tweetnacl" => Some("TweetNaCl"),
+            "jose" => Some("jose"),
+            "argon2" => Some("argon2"),
+            _ => None,
+        },
+    }
+}
+
 /// algorithm -> (risk, reason)
 fn algo_info(algo: &str) -> (&'static str, &'static str) {
     match algo {
@@ -51,6 +140,7 @@ struct Scan<'a> {
     path: String,
     lang: Lang,
     findings: Vec<Value>,
+    imports: Vec<Value>,
 }
 
 impl<'a> Scan<'a> {
@@ -78,6 +168,19 @@ impl<'a> Scan<'a> {
             "risk": risk,
             "reason": reason,
         }));
+    }
+
+    /// Remember an import if the module is a known cryptographic library.
+    fn record_import(&mut self, node: Node, module: &str) {
+        if let Some(family) = crypto_library(self.lang, module) {
+            self.imports.push(json!({
+                "file": self.path,
+                "line": node.start_position().row + 1,
+                "language": self.lang.name(),
+                "library": module,
+                "family": family,
+            }));
+        }
     }
 
     fn string_value(&self, node: Node) -> Option<String> {
@@ -214,6 +317,7 @@ impl<'a> Scan<'a> {
     fn go_import(&mut self, node: Node) {
         let Some(path_node) = node.child_by_field_name("path") else { return };
         let path = self.string_value(path_node).unwrap_or_default();
+        self.record_import(node, &path);
         let algo = match path.as_str() {
             "crypto/md5" => "MD5",
             "crypto/sha1" => "SHA-1",
@@ -277,6 +381,14 @@ impl<'a> Scan<'a> {
     // ---------- JavaScript (Node.js crypto) ----------
     fn js_call(&mut self, node: Node) {
         let Some(func) = node.child_by_field_name("function") else { return };
+        if func.kind() == "identifier" && self.text(func) == "require" {
+            if let Some(first) = self.call_args(node).first() {
+                if let Some(module) = self.string_value(*first) {
+                    self.record_import(node, &module);
+                }
+            }
+            return;
+        }
         if func.kind() != "member_expression" {
             return;
         }
@@ -320,6 +432,56 @@ impl<'a> Scan<'a> {
         None
     }
 
+    // ---------- imports of cryptographic libraries ----------
+    fn python_import(&mut self, node: Node) {
+        let mut cursor = node.walk();
+        for item in node.children_by_field_name("name", &mut cursor) {
+            let target = if item.kind() == "aliased_import" {
+                item.child_by_field_name("name")
+            } else {
+                Some(item)
+            };
+            if let Some(t) = target {
+                let name = self.text(t);
+                self.record_import(node, name);
+            }
+        }
+    }
+
+    fn python_import_from(&mut self, node: Node) {
+        if let Some(m) = node.child_by_field_name("module_name") {
+            let name = self.text(m);
+            self.record_import(node, name);
+        }
+    }
+
+    fn java_import(&mut self, node: Node) {
+        let text = self.text(node);
+        let name = text
+            .trim_start_matches("import")
+            .trim()
+            .trim_start_matches("static")
+            .trim()
+            .trim_end_matches(';')
+            .trim();
+        self.record_import(node, name);
+    }
+
+    fn cpp_include(&mut self, node: Node) {
+        if let Some(p) = node.child_by_field_name("path") {
+            let name = self.text(p).trim_matches(|c| c == '<' || c == '>' || c == '"');
+            self.record_import(node, name);
+        }
+    }
+
+    fn js_import(&mut self, node: Node) {
+        if let Some(s) = node.child_by_field_name("source") {
+            if let Some(module) = self.string_value(s) {
+                self.record_import(node, &module);
+            }
+        }
+    }
+
     // ---------- walk the whole syntax tree ----------
     fn visit(&mut self, node: Node) {
         match (self.lang, node.kind()) {
@@ -329,6 +491,11 @@ impl<'a> Scan<'a> {
             (Lang::Go, "call_expression") => self.go_call(node),
             (Lang::Cpp, "call_expression") => self.cpp_call(node),
             (Lang::Js, "call_expression") => self.js_call(node),
+            (Lang::Python, "import_statement") => self.python_import(node),
+            (Lang::Python, "import_from_statement") => self.python_import_from(node),
+            (Lang::Java, "import_declaration") => self.java_import(node),
+            (Lang::Cpp, "preproc_include") => self.cpp_include(node),
+            (Lang::Js, "import_statement") => self.js_import(node),
             _ => {}
         }
         let mut cursor = node.walk();
@@ -349,26 +516,28 @@ fn language_for(ext: &str) -> Option<(Lang, Language)> {
     }
 }
 
-fn scan_file(path: &Path) -> Vec<Value> {
+/// Returns (algorithm findings, cryptographic library imports) for one file.
+fn scan_file(path: &Path) -> (Vec<Value>, Vec<Value>) {
     let ext = path.extension().and_then(|e| e.to_str()).unwrap_or("").to_lowercase();
-    let Some((lang, language)) = language_for(&ext) else { return Vec::new() };
-    let Ok(bytes) = fs::read(path) else { return Vec::new() };
+    let Some((lang, language)) = language_for(&ext) else { return (Vec::new(), Vec::new()) };
+    let Ok(bytes) = fs::read(path) else { return (Vec::new(), Vec::new()) };
     let src = String::from_utf8_lossy(&bytes).to_string();
 
     let mut parser = Parser::new();
     if parser.set_language(&language).is_err() {
-        return Vec::new();
+        return (Vec::new(), Vec::new());
     }
-    let Some(tree) = parser.parse(&src, None) else { return Vec::new() };
+    let Some(tree) = parser.parse(&src, None) else { return (Vec::new(), Vec::new()) };
 
     let mut scan = Scan {
         src: &src,
         path: path.to_string_lossy().to_string(),
         lang,
         findings: Vec::new(),
+        imports: Vec::new(),
     };
     scan.visit(tree.root_node());
-    scan.findings
+    (scan.findings, scan.imports)
 }
 
 fn main() {
@@ -385,14 +554,19 @@ fn main() {
         });
 
     let mut findings: Vec<Value> = Vec::new();
+    let mut imports: Vec<Value> = Vec::new();
     for entry in walker.filter_map(Result::ok) {
         if entry.file_type().is_file() {
-            findings.extend(scan_file(entry.path()));
+            let (f, i) = scan_file(entry.path());
+            findings.extend(f);
+            imports.extend(i);
         }
     }
 
     let json_text = serde_json::to_string_pretty(&findings).expect("findings are valid JSON");
     fs::write("findings_rust.json", json_text).expect("could not write findings_rust.json");
+    let imports_text = serde_json::to_string_pretty(&imports).expect("imports are valid JSON");
+    fs::write("imports_rust.json", imports_text).expect("could not write imports_rust.json");
 
     for f in &findings {
         println!(
@@ -405,4 +579,16 @@ fn main() {
         );
     }
     println!("\nTotal findings: {} (saved to findings_rust.json)", findings.len());
+
+    for i in &imports {
+        println!(
+            "[LIB] {}:{}  {}  {}  ({})",
+            i["file"].as_str().unwrap_or(""),
+            i["line"],
+            i["language"].as_str().unwrap_or(""),
+            i["library"].as_str().unwrap_or(""),
+            i["family"].as_str().unwrap_or("")
+        );
+    }
+    println!("Crypto library imports: {} (saved to imports_rust.json)", imports.len());
 }
