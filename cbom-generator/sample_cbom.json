@@ -1,10 +1,10 @@
 {
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:4c6f4ef6-51d8-45fd-9035-ba43b67279d7",
+  "serialNumber": "urn:uuid:04eb8dbf-1d23-4da6-ad86-bb5eaff46df1",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-26T05:03:19.836963+00:00",
+    "timestamp": "2026-12-26T15:57:09.259562+00:00",
     "tools": {
       "components": [
         {
@@ -36,9 +36,14 @@
       "evidence": {
         "occurrences": [
           {
-            "location": "ast-scanner\\samples\\safe.go",
+            "location": "mock-repo\\services\\safe-service\\safe_hash.py",
             "additionalContext": "Safe if key is 256-bit",
-            "line": 1
+            "line": 10
+          },
+          {
+            "location": "mock-repo\\services\\web-client\\checkout.js",
+            "additionalContext": "Safe if key is 256-bit",
+            "line": 14
           },
           {
             "location": "binary-scanner\\samples\\modern_app.bin",
@@ -75,7 +80,7 @@
         },
         {
           "name": "cryptobom-guard:findings",
-          "value": "7"
+          "value": "8"
         }
       ]
     },
@@ -100,9 +105,14 @@
       "evidence": {
         "occurrences": [
           {
-            "location": "ast-scanner\\samples\\payments.java",
+            "location": "mock-repo\\services\\legacy-core\\crypto_util.cpp",
             "additionalContext": "Short key, can be brute-forced",
-            "line": 1
+            "line": 10
+          },
+          {
+            "location": "mock-repo\\services\\payment-service\\PaymentProcessor.java",
+            "additionalContext": "Short key, can be brute-forced",
+            "line": 7
           }
         ]
       },
@@ -113,7 +123,7 @@
         },
         {
           "name": "cryptobom-guard:findings",
-          "value": "1"
+          "value": "2"
         }
       ]
     },
@@ -210,9 +220,24 @@
       "evidence": {
         "occurrences": [
           {
-            "location": "ast-scanner\\samples\\login.py",
+            "location": "mock-repo\\services\\auth-service\\login.py",
             "additionalContext": "Broken hash, collisions are easy",
-            "line": 5
+            "line": 7
+          },
+          {
+            "location": "mock-repo\\services\\gateway\\main.go",
+            "additionalContext": "Broken hash, collisions are easy",
+            "line": 4
+          },
+          {
+            "location": "mock-repo\\services\\gateway\\main.go",
+            "additionalContext": "Broken hash, collisions are easy",
+            "line": 10
+          },
+          {
+            "location": "mock-repo\\services\\web-client\\checkout.js",
+            "additionalContext": "Broken hash, collisions are easy",
+            "line": 4
           },
           {
             "location": "binary-scanner\\samples\\legacy_app.bin",
@@ -238,7 +263,55 @@
         },
         {
           "name": "cryptobom-guard:findings",
-          "value": "4"
+          "value": "7"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/rc4",
+      "name": "RC4",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "stream-cipher",
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "generic",
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt"
+          ],
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.113549.3.4"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "mock-repo\\services\\gateway\\main.go",
+            "additionalContext": "Broken stream cipher",
+            "line": 5
+          },
+          {
+            "location": "mock-repo\\services\\gateway\\main.go",
+            "additionalContext": "Broken stream cipher",
+            "line": 14
+          },
+          {
+            "location": "mock-repo\\services\\legacy-core\\crypto_util.cpp",
+            "additionalContext": "Broken stream cipher",
+            "line": 14
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "cryptobom-guard:risk",
+          "value": "HIGH"
+        },
+        {
+          "name": "cryptobom-guard:findings",
+          "value": "3"
         }
       ]
     },
@@ -265,9 +338,24 @@
       "evidence": {
         "occurrences": [
           {
-            "location": "ast-scanner\\samples\\login.py",
+            "location": "mock-repo\\services\\auth-service\\login.py",
             "additionalContext": "RSA-1024 is too short, also quantum-vulnerable",
-            "line": 7
+            "line": 11
+          },
+          {
+            "location": "mock-repo\\services\\legacy-core\\crypto_util.cpp",
+            "additionalContext": "RSA-1024 is too short, also quantum-vulnerable",
+            "line": 18
+          },
+          {
+            "location": "mock-repo\\services\\payment-service\\PaymentProcessor.java",
+            "additionalContext": "RSA-1024 is too short, also quantum-vulnerable",
+            "line": 17
+          },
+          {
+            "location": "mock-repo\\services\\web-client\\checkout.js",
+            "additionalContext": "RSA-1024 is too short, also quantum-vulnerable",
+            "line": 8
           },
           {
             "location": "binary-scanner\\samples\\legacy_app.bin",
@@ -291,7 +379,7 @@
         },
         {
           "name": "cryptobom-guard:findings",
-          "value": "4"
+          "value": "7"
         }
       ]
     },
@@ -315,9 +403,19 @@
       "evidence": {
         "occurrences": [
           {
-            "location": "ast-scanner\\samples\\payments.java",
+            "location": "mock-repo\\services\\auth-service\\login.py",
             "additionalContext": "Deprecated hash, collision attacks exist",
-            "line": 2
+            "line": 15
+          },
+          {
+            "location": "mock-repo\\services\\legacy-core\\crypto_util.cpp",
+            "additionalContext": "Deprecated hash, collision attacks exist",
+            "line": 6
+          },
+          {
+            "location": "mock-repo\\services\\payment-service\\PaymentProcessor.java",
+            "additionalContext": "Deprecated hash, collision attacks exist",
+            "line": 12
           }
         ]
       },
@@ -328,7 +426,7 @@
         },
         {
           "name": "cryptobom-guard:findings",
-          "value": "1"
+          "value": "3"
         }
       ]
     },
@@ -352,9 +450,24 @@
       "evidence": {
         "occurrences": [
           {
-            "location": "ast-scanner\\samples\\comment_only.py",
+            "location": "mock-repo\\services\\auth-service\\token_util.py",
             "additionalContext": "Safe for hashing today",
-            "line": 9
+            "line": 8
+          },
+          {
+            "location": "mock-repo\\services\\gateway\\main.go",
+            "additionalContext": "Safe for hashing today",
+            "line": 6
+          },
+          {
+            "location": "mock-repo\\services\\gateway\\main.go",
+            "additionalContext": "Safe for hashing today",
+            "line": 19
+          },
+          {
+            "location": "mock-repo\\services\\safe-service\\safe_hash.py",
+            "additionalContext": "Safe for hashing today",
+            "line": 6
           },
           {
             "location": "tls://modern-ecc:9444",
@@ -373,7 +486,7 @@
         },
         {
           "name": "cryptobom-guard:findings",
-          "value": "3"
+          "value": "6"
         }
       ]
     },
