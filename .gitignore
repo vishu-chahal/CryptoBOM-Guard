@@ -17,3 +17,4 @@ tls_findings_go.json
 tls-fingerprinter/captures/
 imports_rust.json
 mock-repo/import_samples/
+tls-fingerprinter/capture/*.exe
