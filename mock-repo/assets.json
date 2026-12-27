@@ -1,0 +1,14 @@
+[
+  {"match": "payment-service", "asset": "Payment Service", "tier": 0, "data": "card numbers and payment records", "retention_years": 10},
+  {"match": "auth-service", "asset": "Auth Service", "tier": 0, "data": "passwords and session tokens", "retention_years": 5},
+  {"match": "gateway", "asset": "API Gateway", "tier": 1, "data": "request logs", "retention_years": 2},
+  {"match": "legacy-core", "asset": "Legacy Core", "tier": 1, "data": "customer archive", "retention_years": 15},
+  {"match": "web-client", "asset": "Web Client", "tier": 2, "data": "session data", "retention_years": 1},
+  {"match": "safe-service", "asset": "Safe Service", "tier": 2, "data": "public content", "retention_years": 1},
+  {"match": "tls://modern-rsa", "asset": "TLS endpoint modern-rsa", "tier": 0, "data": "customer traffic", "retention_years": 10},
+  {"match": "tls://modern-ecc", "asset": "TLS endpoint modern-ecc", "tier": 1, "data": "internal traffic", "retention_years": 5},
+  {"match": "tls://legacy-rsa1024", "asset": "TLS endpoint legacy-rsa1024", "tier": 0, "data": "payment traffic", "retention_years": 10},
+  {"match": "tls://pqc.example", "asset": "TLS endpoint pqc.example", "tier": 0, "data": "customer traffic", "retention_years": 10},
+  {"match": "legacy_app", "asset": "Legacy App binary", "tier": 1, "data": "archived records", "retention_years": 15},
+  {"match": "modern_app", "asset": "Modern App binary", "tier": 2, "data": "public content", "retention_years": 1}
+]
