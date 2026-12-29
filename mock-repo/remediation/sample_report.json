@@ -1,0 +1,91 @@
+{
+  "assets": [
+    {
+      "asset": "TLS endpoint legacy-rsa1024",
+      "tier": 0,
+      "retention_years": 10,
+      "score": 100.0,
+      "rating": "CRITICAL",
+      "findings": [
+        {
+          "file": "tls://x",
+          "algorithm": "RSA",
+          "class": "broken today",
+          "score": 100.0,
+          "recommendation": "Replace the short RSA key"
+        },
+        {
+          "file": "tls://x",
+          "algorithm": "RSA",
+          "class": "quantum-vulnerable (Harvest Now, Decrypt Later)",
+          "score": 90.0,
+          "recommendation": "Migrate to hybrid X25519MLKEM768 (ML-KEM-768) key exchange"
+        }
+      ]
+    },
+    {
+      "asset": "TLS endpoint modern-rsa",
+      "tier": 0,
+      "retention_years": 10,
+      "score": 78.0,
+      "rating": "CRITICAL",
+      "findings": [
+        {
+          "file": "tls://x",
+          "algorithm": "ECDH",
+          "class": "quantum-vulnerable (Harvest Now, Decrypt Later)",
+          "score": 78.0,
+          "recommendation": "Migrate to hybrid X25519MLKEM768 (ML-KEM-768) key exchange"
+        }
+      ]
+    },
+    {
+      "asset": "TLS endpoint hybrid-ready",
+      "tier": 1,
+      "retention_years": 5,
+      "score": 60.0,
+      "rating": "HIGH",
+      "findings": [
+        {
+          "file": "tls://x",
+          "algorithm": "ECDH",
+          "class": "quantum-vulnerable (Harvest Now, Decrypt Later)",
+          "score": 60.0,
+          "recommendation": "Migrate to hybrid X25519MLKEM768 (ML-KEM-768) key exchange"
+        }
+      ]
+    },
+    {
+      "asset": "TLS endpoint modern-ecc",
+      "tier": 1,
+      "retention_years": 5,
+      "score": 36.0,
+      "rating": "MEDIUM",
+      "findings": [
+        {
+          "file": "tls://x",
+          "algorithm": "ECDH",
+          "class": "quantum-vulnerable (Harvest Now, Decrypt Later)",
+          "score": 36.0,
+          "recommendation": "Migrate to hybrid X25519MLKEM768 (ML-KEM-768) key exchange"
+        }
+      ]
+    },
+    {
+      "asset": "TLS endpoint pqc.example",
+      "tier": 0,
+      "retention_years": 10,
+      "score": 5.0,
+      "rating": "LOW",
+      "findings": [
+        {
+          "file": "tls://x",
+          "algorithm": "X25519MLKEM768",
+          "class": "quantum-safe",
+          "score": 5.0,
+          "recommendation": "No action needed"
+        }
+      ]
+    }
+  ]
+}

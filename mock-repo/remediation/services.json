@@ -1,0 +1,22 @@
+[
+  {
+    "asset": "TLS endpoint modern-rsa",
+    "path": "modern-rsa/nginx.conf"
+  },
+  {
+    "asset": "TLS endpoint legacy-rsa1024",
+    "path": "legacy-rsa1024/nginx.conf"
+  },
+  {
+    "asset": "TLS endpoint modern-ecc",
+    "path": "modern-ecc/nginx.conf"
+  },
+  {
+    "asset": "TLS endpoint pqc.example",
+    "path": "hybrid-ready/nginx.conf"
+  },
+  {
+    "asset": "TLS endpoint hybrid-ready",
+    "path": "hybrid-ready/nginx.conf"
+  }
+]

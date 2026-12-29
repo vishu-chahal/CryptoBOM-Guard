@@ -20,3 +20,4 @@ mock-repo/import_samples/
 tls-fingerprinter/capture/*.exe
 risk-scorer-rs/target/
 risk_report.json
+remediation-bot/*.exe
