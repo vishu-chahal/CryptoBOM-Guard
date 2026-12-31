@@ -1,0 +1,481 @@
+{
+  "assets": [
+    {
+      "asset": "Payment Service",
+      "data": "card numbers and payment records",
+      "findings": [
+        {
+          "algorithm": "DES",
+          "class": "broken today",
+          "file": "mock-repo/services\\payment-service\\PaymentProcessor.java",
+          "line": 7,
+          "recommendation": "Replace with AES-256-GCM or ChaCha20-Poly1305",
+          "score": 100.0
+        },
+        {
+          "algorithm": "SHA-1",
+          "class": "broken today",
+          "file": "mock-repo/services\\payment-service\\PaymentProcessor.java",
+          "line": 12,
+          "recommendation": "Replace with SHA-256 or SHA-3",
+          "score": 100.0
+        },
+        {
+          "algorithm": "RSA",
+          "class": "broken today",
+          "file": "mock-repo/services\\payment-service\\PaymentProcessor.java",
+          "line": 17,
+          "recommendation": "Replace the short RSA key: use hybrid X25519MLKEM768 for key exchange and ML-DSA or RSA-3072+ for signatures",
+          "score": 100.0
+        }
+      ],
+      "rating": "CRITICAL",
+      "retention_years": 10.0,
+      "score": 100.0,
+      "tier": 0
+    },
+    {
+      "asset": "Auth Service",
+      "data": "passwords and session tokens",
+      "findings": [
+        {
+          "algorithm": "MD5",
+          "class": "broken today",
+          "file": "mock-repo/services\\auth-service\\login.py",
+          "line": 7,
+          "recommendation": "Replace with SHA-256 or SHA-3",
+          "score": 100.0
+        },
+        {
+          "algorithm": "RSA",
+          "class": "broken today",
+          "file": "mock-repo/services\\auth-service\\login.py",
+          "line": 11,
+          "recommendation": "Replace the short RSA key: use hybrid X25519MLKEM768 for key exchange and ML-DSA or RSA-3072+ for signatures",
+          "score": 100.0
+        },
+        {
+          "algorithm": "SHA-1",
+          "class": "broken today",
+          "file": "mock-repo/services\\auth-service\\login.py",
+          "line": 15,
+          "recommendation": "Replace with SHA-256 or SHA-3",
+          "score": 100.0
+        },
+        {
+          "algorithm": "SHA-256",
+          "class": "quantum-safe",
+          "file": "mock-repo/services\\auth-service\\token_util.py",
+          "line": 8,
+          "recommendation": "No action needed",
+          "score": 5.0
+        }
+      ],
+      "rating": "CRITICAL",
+      "retention_years": 5.0,
+      "score": 100.0,
+      "tier": 0
+    },
+    {
+      "asset": "TLS endpoint legacy-rsa1024",
+      "data": "payment traffic",
+      "findings": [
+        {
+          "algorithm": "RSA",
+          "class": "broken today",
+          "file": "tls://legacy-rsa1024:9445",
+          "line": null,
+          "recommendation": "Replace the short RSA key: use hybrid X25519MLKEM768 for key exchange and ML-DSA or RSA-3072+ for signatures",
+          "score": 100.0
+        },
+        {
+          "algorithm": "RSA",
+          "class": "quantum-vulnerable (Harvest Now, Decrypt Later)",
+          "file": "tls://legacy-rsa1024:9445",
+          "line": null,
+          "recommendation": "Migrate to hybrid X25519MLKEM768 (ML-KEM-768) key exchange",
+          "score": 78.0
+        },
+        {
+          "algorithm": "TLSv1.2",
+          "class": "quantum-safe",
+          "file": "tls://legacy-rsa1024:9445",
+          "line": null,
+          "recommendation": "No action needed",
+          "score": 5.0
+        },
+        {
+          "algorithm": "AES",
+          "class": "quantum-safe",
+          "file": "tls://legacy-rsa1024:9445",
+          "line": null,
+          "recommendation": "No action needed",
+          "score": 5.0
+        },
+        {
+          "algorithm": "SHA-256",
+          "class": "quantum-safe",
+          "file": "tls://legacy-rsa1024:9445",
+          "line": null,
+          "recommendation": "No action needed",
+          "score": 5.0
+        }
+      ],
+      "rating": "CRITICAL",
+      "retention_years": 10.0,
+      "score": 100.0,
+      "tier": 0
+    },
+    {
+      "asset": "API Gateway",
+      "data": "request logs",
+      "findings": [
+        {
+          "algorithm": "MD5",
+          "class": "broken today",
+          "file": "mock-repo/services\\gateway\\main.go",
+          "line": 4,
+          "recommendation": "Replace with SHA-256 or SHA-3",
+          "score": 75.0
+        },
+        {
+          "algorithm": "RC4",
+          "class": "broken today",
+          "file": "mock-repo/services\\gateway\\main.go",
+          "line": 5,
+          "recommendation": "Replace with AES-256-GCM or ChaCha20-Poly1305",
+          "score": 75.0
+        },
+        {
+          "algorithm": "MD5",
+          "class": "broken today",
+          "file": "mock-repo/services\\gateway\\main.go",
+          "line": 10,
+          "recommendation": "Replace with SHA-256 or SHA-3",
+          "score": 75.0
+        },
+        {
+          "algorithm": "RC4",
+          "class": "broken today",
+          "file": "mock-repo/services\\gateway\\main.go",
+          "line": 14,
+          "recommendation": "Replace with AES-256-GCM or ChaCha20-Poly1305",
+          "score": 75.0
+        },
+        {
+          "algorithm": "SHA-256",
+          "class": "quantum-safe",
+          "file": "mock-repo/services\\gateway\\main.go",
+          "line": 6,
+          "recommendation": "No action needed",
+          "score": 3.8
+        },
+        {
+          "algorithm": "SHA-256",
+          "class": "quantum-safe",
+          "file": "mock-repo/services\\gateway\\main.go",
+          "line": 19,
+          "recommendation": "No action needed",
+          "score": 3.8
+        }
+      ],
+      "rating": "CRITICAL",
+      "retention_years": 2.0,
+      "score": 75.0,
+      "tier": 1
+    },
+    {
+      "asset": "Legacy Core",
+      "data": "customer archive",
+      "findings": [
+        {
+          "algorithm": "SHA-1",
+          "class": "broken today",
+          "file": "mock-repo/services\\legacy-core\\crypto_util.cpp",
+          "line": 6,
+          "recommendation": "Replace with SHA-256 or SHA-3",
+          "score": 75.0
+        },
+        {
+          "algorithm": "DES",
+          "class": "broken today",
+          "file": "mock-repo/services\\legacy-core\\crypto_util.cpp",
+          "line": 10,
+          "recommendation": "Replace with AES-256-GCM or ChaCha20-Poly1305",
+          "score": 75.0
+        },
+        {
+          "algorithm": "RC4",
+          "class": "broken today",
+          "file": "mock-repo/services\\legacy-core\\crypto_util.cpp",
+          "line": 14,
+          "recommendation": "Replace with AES-256-GCM or ChaCha20-Poly1305",
+          "score": 75.0
+        },
+        {
+          "algorithm": "RSA",
+          "class": "broken today",
+          "file": "mock-repo/services\\legacy-core\\crypto_util.cpp",
+          "line": 18,
+          "recommendation": "Replace the short RSA key: use hybrid X25519MLKEM768 for key exchange and ML-DSA or RSA-3072+ for signatures",
+          "score": 75.0
+        }
+      ],
+      "rating": "CRITICAL",
+      "retention_years": 15.0,
+      "score": 75.0,
+      "tier": 1
+    },
+    {
+      "asset": "Legacy App binary",
+      "data": "archived records",
+      "findings": [
+        {
+          "algorithm": "MD5",
+          "class": "broken today",
+          "file": "binary-scanner/samples\\legacy_app.bin",
+          "line": null,
+          "recommendation": "Replace with SHA-256 or SHA-3",
+          "score": 75.0
+        },
+        {
+          "algorithm": "MD5",
+          "class": "broken today",
+          "file": "binary-scanner/samples\\legacy_app.bin",
+          "line": null,
+          "recommendation": "Replace with SHA-256 or SHA-3",
+          "score": 75.0
+        },
+        {
+          "algorithm": "MD5",
+          "class": "broken today",
+          "file": "binary-scanner/samples\\legacy_app.bin",
+          "line": null,
+          "recommendation": "Replace with SHA-256 or SHA-3",
+          "score": 75.0
+        },
+        {
+          "algorithm": "RSA",
+          "class": "quantum-vulnerable (Harvest Now, Decrypt Later)",
+          "file": "binary-scanner/samples\\legacy_app.bin",
+          "line": null,
+          "recommendation": "Migrate to hybrid X25519MLKEM768 (ML-KEM-768) key exchange",
+          "score": 67.5
+        }
+      ],
+      "rating": "CRITICAL",
+      "retention_years": 15.0,
+      "score": 75.0,
+      "tier": 1
+    },
+    {
+      "asset": "Web Client",
+      "data": "session data",
+      "findings": [
+        {
+          "algorithm": "MD5",
+          "class": "broken today",
+          "file": "mock-repo/services\\web-client\\checkout.js",
+          "line": 4,
+          "recommendation": "Replace with SHA-256 or SHA-3",
+          "score": 50.0
+        },
+        {
+          "algorithm": "RSA",
+          "class": "broken today",
+          "file": "mock-repo/services\\web-client\\checkout.js",
+          "line": 8,
+          "recommendation": "Replace the short RSA key: use hybrid X25519MLKEM768 for key exchange and ML-DSA or RSA-3072+ for signatures",
+          "score": 50.0
+        },
+        {
+          "algorithm": "AES",
+          "class": "quantum-safe",
+          "file": "mock-repo/services\\web-client\\checkout.js",
+          "line": 14,
+          "recommendation": "No action needed",
+          "score": 2.5
+        }
+      ],
+      "rating": "HIGH",
+      "retention_years": 1.0,
+      "score": 50.0,
+      "tier": 2
+    },
+    {
+      "asset": "TLS endpoint modern-ecc",
+      "data": "internal traffic",
+      "findings": [
+        {
+          "algorithm": "ECDH",
+          "class": "quantum-vulnerable (Harvest Now, Decrypt Later)",
+          "file": "tls://modern-ecc:9444",
+          "line": null,
+          "recommendation": "Migrate to hybrid X25519MLKEM768 (ML-KEM-768) key exchange",
+          "score": 36.0
+        },
+        {
+          "algorithm": "ECC",
+          "class": "quantum-vulnerable (signature)",
+          "file": "tls://modern-ecc:9444",
+          "line": null,
+          "recommendation": "Plan hybrid or ML-DSA certificates when your CA supports them",
+          "score": 7.5
+        },
+        {
+          "algorithm": "TLSv1.2",
+          "class": "quantum-safe",
+          "file": "tls://modern-ecc:9444",
+          "line": null,
+          "recommendation": "No action needed",
+          "score": 3.8
+        },
+        {
+          "algorithm": "AES",
+          "class": "quantum-safe",
+          "file": "tls://modern-ecc:9444",
+          "line": null,
+          "recommendation": "No action needed",
+          "score": 3.8
+        },
+        {
+          "algorithm": "SHA-256",
+          "class": "quantum-safe",
+          "file": "tls://modern-ecc:9444",
+          "line": null,
+          "recommendation": "No action needed",
+          "score": 3.8
+        }
+      ],
+      "rating": "MEDIUM",
+      "retention_years": 5.0,
+      "score": 36.0,
+      "tier": 1
+    },
+    {
+      "asset": "TLS endpoint modern-rsa",
+      "data": "customer traffic",
+      "findings": [
+        {
+          "algorithm": "TLSv1.3",
+          "class": "quantum-safe",
+          "file": "tls://modern-rsa:9443",
+          "line": null,
+          "recommendation": "No action needed",
+          "score": 5.0
+        },
+        {
+          "algorithm": "AES",
+          "class": "quantum-safe",
+          "file": "tls://modern-rsa:9443",
+          "line": null,
+          "recommendation": "No action needed",
+          "score": 5.0
+        },
+        {
+          "algorithm": "X25519MLKEM768",
+          "class": "quantum-safe",
+          "file": "tls://modern-rsa:9443",
+          "line": null,
+          "recommendation": "No action needed",
+          "score": 5.0
+        }
+      ],
+      "rating": "LOW",
+      "retention_years": 10.0,
+      "score": 5.0,
+      "tier": 0
+    },
+    {
+      "asset": "TLS endpoint pqc.example",
+      "data": "customer traffic",
+      "findings": [
+        {
+          "algorithm": "TLSv1.3",
+          "class": "quantum-safe",
+          "file": "tls://pqc.example:9446",
+          "line": null,
+          "recommendation": "No action needed",
+          "score": 5.0
+        },
+        {
+          "algorithm": "AES",
+          "class": "quantum-safe",
+          "file": "tls://pqc.example:9446",
+          "line": null,
+          "recommendation": "No action needed",
+          "score": 5.0
+        },
+        {
+          "algorithm": "X25519MLKEM768",
+          "class": "quantum-safe",
+          "file": "tls://pqc.example:9446",
+          "line": null,
+          "recommendation": "No action needed",
+          "score": 5.0
+        }
+      ],
+      "rating": "LOW",
+      "retention_years": 10.0,
+      "score": 5.0,
+      "tier": 0
+    },
+    {
+      "asset": "Safe Service",
+      "data": "public content",
+      "findings": [
+        {
+          "algorithm": "SHA-256",
+          "class": "quantum-safe",
+          "file": "mock-repo/services\\safe-service\\safe_hash.py",
+          "line": 6,
+          "recommendation": "No action needed",
+          "score": 2.5
+        },
+        {
+          "algorithm": "AES",
+          "class": "quantum-safe",
+          "file": "mock-repo/services\\safe-service\\safe_hash.py",
+          "line": 10,
+          "recommendation": "No action needed",
+          "score": 2.5
+        }
+      ],
+      "rating": "LOW",
+      "retention_years": 1.0,
+      "score": 2.5,
+      "tier": 2
+    },
+    {
+      "asset": "Modern App binary",
+      "data": "public content",
+      "findings": [
+        {
+          "algorithm": "AES",
+          "class": "quantum-safe",
+          "file": "binary-scanner/samples\\modern_app.bin",
+          "line": null,
+          "recommendation": "No action needed",
+          "score": 2.5
+        },
+        {
+          "algorithm": "AES",
+          "class": "quantum-safe",
+          "file": "binary-scanner/samples\\modern_app.bin",
+          "line": null,
+          "recommendation": "No action needed",
+          "score": 2.5
+        }
+      ],
+      "rating": "LOW",
+      "retention_years": 1.0,
+      "score": 2.5,
+      "tier": 2
+    }
+  ],
+  "parameters": {
+    "horizon_years": 15.0,
+    "migration_years": 3.0
+  },
+  "readiness_score": 43.9
+}
