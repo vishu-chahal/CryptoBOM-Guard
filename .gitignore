@@ -21,3 +21,4 @@ tls-fingerprinter/capture/*.exe
 risk-scorer-rs/target/
 risk_report.json
 remediation-bot/*.exe
+policy-gate-rs/target/

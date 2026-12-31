@@ -1,0 +1,30 @@
+name: Crypto policy gate
+on: [push, pull_request]
+
+jobs:
+  policy-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Build the scanner and the gate
+        run: |
+          cargo build --release --manifest-path ast-scanner-rs/Cargo.toml
+          cargo test --release --manifest-path policy-gate-rs/Cargo.toml
+          cargo build --release --manifest-path policy-gate-rs/Cargo.toml
+      - name: Test the gate
+        run: python3 policy-gate-rs/gate_audit.py
+      - name: Block new MD5 and SHA-1
+        env:
+          BEFORE: ${{ github.event.before }}
+          TARGET: ${{ github.base_ref }}
+        run: |
+          if [ -n "$TARGET" ]; then
+            BASE="origin/$TARGET"
+          elif git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+            BASE="$BEFORE"
+          else
+            BASE="origin/main"
+          fi
+          ./policy-gate-rs/target/release/policy-gate-rs --base "$BASE" --exclude mock-repo/ --exclude ast-scanner/samples/
