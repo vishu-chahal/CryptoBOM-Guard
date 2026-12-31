@@ -22,3 +22,5 @@ risk-scorer-rs/target/
 risk_report.json
 remediation-bot/*.exe
 policy-gate-rs/target/
+dashboard/node_modules/
+dashboard/dist/

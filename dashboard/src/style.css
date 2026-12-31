@@ -1,0 +1,6 @@
+body { font-family: system-ui, sans-serif; max-width: 900px; margin: 24px auto; padding: 0 16px; color: #1c2330; }
+.score { font-size: 56px; font-weight: 700; }
+table { width: 100%; border-collapse: collapse; }
+td, th { text-align: left; padding: 6px; border-bottom: 1px solid #ddd; font-size: 14px; }
+tbody tr.row { cursor: pointer; }
+svg { width: 100%; height: auto; font-size: 12px; }
