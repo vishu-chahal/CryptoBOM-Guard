@@ -1,3 +1,4 @@
+import DependencyGraph from "./DependencyGraph.jsx";
 import { useEffect, useState } from "react";
 import * as d3 from "d3";
 
@@ -43,6 +44,9 @@ export default function App() {
 
       <h2>Risk by asset</h2>
       <RiskChart assets={report.assets} />
+
+      <h2>Crypto library dependencies (click a node)</h2>
+      <DependencyGraph />
 
       <h2>Assets (click a row for findings)</h2>
       <table>

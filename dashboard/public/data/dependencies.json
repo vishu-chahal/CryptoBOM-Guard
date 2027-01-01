@@ -1,0 +1,122 @@
+[
+  {
+    "family": "hashlib",
+    "file": "mock-repo/services/auth-service/login.py",
+    "language": "python",
+    "library": "hashlib",
+    "line": 1,
+    "service": "auth-service"
+  },
+  {
+    "family": "PyCryptodome",
+    "file": "mock-repo/services/auth-service/login.py",
+    "language": "python",
+    "library": "Crypto.PublicKey",
+    "line": 2,
+    "service": "auth-service"
+  },
+  {
+    "family": "hashlib",
+    "file": "mock-repo/services/auth-service/token_util.py",
+    "language": "python",
+    "library": "hashlib",
+    "line": 1,
+    "service": "auth-service"
+  },
+  {
+    "family": "Go standard crypto",
+    "file": "mock-repo/services/gateway/main.go",
+    "language": "go",
+    "library": "crypto/md5",
+    "line": 4,
+    "service": "gateway"
+  },
+  {
+    "family": "Go standard crypto",
+    "file": "mock-repo/services/gateway/main.go",
+    "language": "go",
+    "library": "crypto/rc4",
+    "line": 5,
+    "service": "gateway"
+  },
+  {
+    "family": "Go standard crypto",
+    "file": "mock-repo/services/gateway/main.go",
+    "language": "go",
+    "library": "crypto/sha256",
+    "line": 6,
+    "service": "gateway"
+  },
+  {
+    "family": "OpenSSL",
+    "file": "mock-repo/services/legacy-core/crypto_util.cpp",
+    "language": "cpp",
+    "library": "openssl/evp.h",
+    "line": 1,
+    "service": "legacy-core"
+  },
+  {
+    "family": "OpenSSL",
+    "file": "mock-repo/services/legacy-core/crypto_util.cpp",
+    "language": "cpp",
+    "library": "openssl/rsa.h",
+    "line": 2,
+    "service": "legacy-core"
+  },
+  {
+    "family": "OpenSSL",
+    "file": "mock-repo/services/legacy-core/crypto_util.cpp",
+    "language": "cpp",
+    "library": "openssl/sha.h",
+    "line": 3,
+    "service": "legacy-core"
+  },
+  {
+    "family": "Java JCA (java.security)",
+    "file": "mock-repo/services/payment-service/PaymentProcessor.java",
+    "language": "java",
+    "library": "java.security.KeyPairGenerator",
+    "line": 1,
+    "service": "payment-service"
+  },
+  {
+    "family": "Java JCA (java.security)",
+    "file": "mock-repo/services/payment-service/PaymentProcessor.java",
+    "language": "java",
+    "library": "java.security.MessageDigest",
+    "line": 2,
+    "service": "payment-service"
+  },
+  {
+    "family": "Java JCA (javax.crypto)",
+    "file": "mock-repo/services/payment-service/PaymentProcessor.java",
+    "language": "java",
+    "library": "javax.crypto.Cipher",
+    "line": 3,
+    "service": "payment-service"
+  },
+  {
+    "family": "hashlib",
+    "file": "mock-repo/services/safe-service/safe_hash.py",
+    "language": "python",
+    "library": "hashlib",
+    "line": 1,
+    "service": "safe-service"
+  },
+  {
+    "family": "PyCryptodome",
+    "file": "mock-repo/services/safe-service/safe_hash.py",
+    "language": "python",
+    "library": "Crypto.Cipher",
+    "line": 2,
+    "service": "safe-service"
+  },
+  {
+    "family": "Node.js crypto",
+    "file": "mock-repo/services/web-client/checkout.js",
+    "language": "javascript",
+    "library": "crypto",
+    "line": 1,
+    "service": "web-client"
+  }
+]
