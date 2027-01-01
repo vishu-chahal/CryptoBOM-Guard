@@ -1,43 +1,48 @@
 import { useEffect, useState } from "react";
 import * as d3 from "d3";
 
-// Bipartite graph: each service on the left, the crypto libraries it imports on the right.
+// Each service on the left, the cryptographic algorithms and libraries it uses on the right.
 export default function DependencyGraph() {
-  const [imports, setImports] = useState([]);
+  const [rows, setRows] = useState([]);
   const [active, setActive] = useState(null);
 
   useEffect(() => {
-    fetch("data/dependencies.json").then((r) => r.json()).then(setImports).catch(() => setImports([]));
+    fetch("data/dependencies.json").then((r) => r.json()).then(setRows).catch(() => setRows([]));
   }, []);
 
-  if (!imports.length) return <p>No dependency data.</p>;
+  if (!rows.length) return <p>No dependency data.</p>;
 
-  const services = [...new Set(imports.map((i) => i.service))].sort();
-  const libraries = [...new Set(imports.map((i) => i.family))].sort();
-  const links = [...new Set(imports.map((i) => `${i.service}|${i.family}`))].map((k) => k.split("|"));
-  const height = Math.max(services.length, libraries.length) * 40;
+  const services = [...new Set(rows.map((r) => r.service))].sort();
+  const targets = [...new Map(rows.map((r) => [r.target, r])).values()]
+    .sort((a, b) => a.kind.localeCompare(b.kind) || a.target.localeCompare(b.target));
+  const links = [...new Set(rows.map((r) => `${r.service}|${r.target}`))].map((k) => k.split("|"));
+  const height = Math.max(services.length, targets.length) * 34;
   const left = d3.scalePoint(services, [20, height - 20]);
-  const right = d3.scalePoint(libraries, [20, height - 20]);
+  const right = d3.scalePoint(targets.map((t) => t.target), [20, height - 20]);
   const path = d3.linkHorizontal();
-  const on = (s, l) => !active || active === s || active === l;
-  const lit = (name) => !active || links.some(([s, l]) => on(s, l) && (s === name || l === name));
+  const on = (s, t) => !active || active === s || active === t;
+  const lit = (n) => !active || links.some(([s, t]) => on(s, t) && (s === n || t === n));
+  const color = (t) => t.kind === "library" ? "#6a1b9a" : t.risk === "HIGH" ? "#c62828" : "#2e7d32";
 
-  const node = (name, x, y, anchor, color) => (
+  const node = (name, x, y, anchor, fill) => (
     <g key={name} opacity={lit(name) ? 1 : 0.25} style={{ cursor: "pointer" }}
        onClick={() => setActive(active === name ? null : name)}>
-      <circle cx={x} cy={y} r="7" fill={color} />
+      <circle cx={x} cy={y} r="7" fill={fill} />
       <text x={anchor === "end" ? x - 12 : x + 12} y={y + 4} textAnchor={anchor}>{name}</text>
     </g>
   );
 
   return (
-    <svg viewBox={`0 0 800 ${height}`}>
-      {links.map(([s, l]) => (
-        <path key={s + l} fill="none" stroke="#607d8b" strokeWidth="1.5" opacity={on(s, l) ? 0.7 : 0.08}
-              d={path({ source: [230, left(s)], target: [530, right(l)] })} />
-      ))}
-      {services.map((s) => node(s, 230, left(s), "end", "#1565c0"))}
-      {libraries.map((l) => node(l, 530, right(l), "start", "#6a1b9a"))}
-    </svg>
+    <>
+      <p>Red: weak algorithm. Green: safe or stronger algorithm. Purple: library.</p>
+      <svg viewBox={`0 0 800 ${height}`}>
+        {links.map(([s, t]) => (
+          <path key={s + t} fill="none" stroke="#607d8b" strokeWidth="1.2" opacity={on(s, t) ? 0.6 : 0.06}
+                d={path({ source: [230, left(s)], target: [530, right(t)] })} />
+        ))}
+        {services.map((s) => node(s, 230, left(s), "end", "#1565c0"))}
+        {targets.map((t) => node(t.target, 530, right(t.target), "start", color(t)))}
+      </svg>
+    </>
   );
 }

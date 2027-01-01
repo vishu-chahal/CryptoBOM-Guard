@@ -1,3 +1,4 @@
+from ownership import add_ownership
 import json
 import re
 import sys
@@ -183,12 +184,12 @@ if __name__ == "__main__":
     if tls_json:
         findings += load(tls_json)
 
-    cbom = build_cbom(findings)
+    cbom = add_ownership(build_cbom(findings))
     Path(out_path).write_text(json.dumps(cbom, indent=2), encoding="utf-8")
 
     print(f"CBOM written to {out_path}")
     print(f"{len(cbom['components'])} cryptographic assets from {len(findings)} findings")
-    for c in cbom["components"]:
+    for c in [x for x in cbom["components"] if "cryptoProperties" in x]:
         kind = c["cryptoProperties"]["assetType"]
         risk = c["properties"][0]["value"]
         count = c["properties"][1]["value"]

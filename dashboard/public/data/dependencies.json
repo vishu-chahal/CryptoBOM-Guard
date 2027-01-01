@@ -1,122 +1,224 @@
 [
   {
-    "family": "hashlib",
-    "file": "mock-repo/services/auth-service/login.py",
-    "language": "python",
-    "library": "hashlib",
-    "line": 1,
-    "service": "auth-service"
+    "service": "auth-service",
+    "target": "MD5",
+    "kind": "algorithm",
+    "risk": "HIGH"
   },
   {
-    "family": "PyCryptodome",
-    "file": "mock-repo/services/auth-service/login.py",
-    "language": "python",
-    "library": "Crypto.PublicKey",
-    "line": 2,
-    "service": "auth-service"
+    "service": "auth-service",
+    "target": "RSA",
+    "kind": "algorithm",
+    "risk": "HIGH"
   },
   {
-    "family": "hashlib",
-    "file": "mock-repo/services/auth-service/token_util.py",
-    "language": "python",
-    "library": "hashlib",
-    "line": 1,
-    "service": "auth-service"
+    "service": "auth-service",
+    "target": "SHA-1",
+    "kind": "algorithm",
+    "risk": "HIGH"
   },
   {
-    "family": "Go standard crypto",
-    "file": "mock-repo/services/gateway/main.go",
-    "language": "go",
-    "library": "crypto/md5",
-    "line": 4,
-    "service": "gateway"
+    "service": "auth-service",
+    "target": "SHA-256",
+    "kind": "algorithm",
+    "risk": "LOW"
   },
   {
-    "family": "Go standard crypto",
-    "file": "mock-repo/services/gateway/main.go",
-    "language": "go",
-    "library": "crypto/rc4",
-    "line": 5,
-    "service": "gateway"
+    "service": "gateway",
+    "target": "MD5",
+    "kind": "algorithm",
+    "risk": "HIGH"
   },
   {
-    "family": "Go standard crypto",
-    "file": "mock-repo/services/gateway/main.go",
-    "language": "go",
-    "library": "crypto/sha256",
-    "line": 6,
-    "service": "gateway"
+    "service": "gateway",
+    "target": "RC4",
+    "kind": "algorithm",
+    "risk": "HIGH"
   },
   {
-    "family": "OpenSSL",
-    "file": "mock-repo/services/legacy-core/crypto_util.cpp",
-    "language": "cpp",
-    "library": "openssl/evp.h",
-    "line": 1,
-    "service": "legacy-core"
+    "service": "gateway",
+    "target": "SHA-256",
+    "kind": "algorithm",
+    "risk": "LOW"
   },
   {
-    "family": "OpenSSL",
-    "file": "mock-repo/services/legacy-core/crypto_util.cpp",
-    "language": "cpp",
-    "library": "openssl/rsa.h",
-    "line": 2,
-    "service": "legacy-core"
+    "service": "gateway",
+    "target": "MD5",
+    "kind": "algorithm",
+    "risk": "HIGH"
   },
   {
-    "family": "OpenSSL",
-    "file": "mock-repo/services/legacy-core/crypto_util.cpp",
-    "language": "cpp",
-    "library": "openssl/sha.h",
-    "line": 3,
-    "service": "legacy-core"
+    "service": "gateway",
+    "target": "RC4",
+    "kind": "algorithm",
+    "risk": "HIGH"
   },
   {
-    "family": "Java JCA (java.security)",
-    "file": "mock-repo/services/payment-service/PaymentProcessor.java",
-    "language": "java",
-    "library": "java.security.KeyPairGenerator",
-    "line": 1,
-    "service": "payment-service"
+    "service": "gateway",
+    "target": "SHA-256",
+    "kind": "algorithm",
+    "risk": "LOW"
   },
   {
-    "family": "Java JCA (java.security)",
-    "file": "mock-repo/services/payment-service/PaymentProcessor.java",
-    "language": "java",
-    "library": "java.security.MessageDigest",
-    "line": 2,
-    "service": "payment-service"
+    "service": "legacy-core",
+    "target": "SHA-1",
+    "kind": "algorithm",
+    "risk": "HIGH"
   },
   {
-    "family": "Java JCA (javax.crypto)",
-    "file": "mock-repo/services/payment-service/PaymentProcessor.java",
-    "language": "java",
-    "library": "javax.crypto.Cipher",
-    "line": 3,
-    "service": "payment-service"
+    "service": "legacy-core",
+    "target": "DES",
+    "kind": "algorithm",
+    "risk": "HIGH"
   },
   {
-    "family": "hashlib",
-    "file": "mock-repo/services/safe-service/safe_hash.py",
-    "language": "python",
-    "library": "hashlib",
-    "line": 1,
-    "service": "safe-service"
+    "service": "legacy-core",
+    "target": "RC4",
+    "kind": "algorithm",
+    "risk": "HIGH"
   },
   {
-    "family": "PyCryptodome",
-    "file": "mock-repo/services/safe-service/safe_hash.py",
-    "language": "python",
-    "library": "Crypto.Cipher",
-    "line": 2,
-    "service": "safe-service"
+    "service": "legacy-core",
+    "target": "RSA",
+    "kind": "algorithm",
+    "risk": "HIGH"
   },
   {
-    "family": "Node.js crypto",
-    "file": "mock-repo/services/web-client/checkout.js",
-    "language": "javascript",
-    "library": "crypto",
-    "line": 1,
-    "service": "web-client"
+    "service": "payment-service",
+    "target": "DES",
+    "kind": "algorithm",
+    "risk": "HIGH"
+  },
+  {
+    "service": "payment-service",
+    "target": "SHA-1",
+    "kind": "algorithm",
+    "risk": "HIGH"
+  },
+  {
+    "service": "payment-service",
+    "target": "RSA",
+    "kind": "algorithm",
+    "risk": "HIGH"
+  },
+  {
+    "service": "safe-service",
+    "target": "SHA-256",
+    "kind": "algorithm",
+    "risk": "LOW"
+  },
+  {
+    "service": "safe-service",
+    "target": "AES",
+    "kind": "algorithm",
+    "risk": "LOW"
+  },
+  {
+    "service": "web-client",
+    "target": "MD5",
+    "kind": "algorithm",
+    "risk": "HIGH"
+  },
+  {
+    "service": "web-client",
+    "target": "RSA",
+    "kind": "algorithm",
+    "risk": "HIGH"
+  },
+  {
+    "service": "web-client",
+    "target": "AES",
+    "kind": "algorithm",
+    "risk": "LOW"
+  },
+  {
+    "service": "auth-service",
+    "target": "hashlib",
+    "kind": "library",
+    "risk": ""
+  },
+  {
+    "service": "auth-service",
+    "target": "PyCryptodome",
+    "kind": "library",
+    "risk": ""
+  },
+  {
+    "service": "auth-service",
+    "target": "hashlib",
+    "kind": "library",
+    "risk": ""
+  },
+  {
+    "service": "gateway",
+    "target": "Go standard crypto",
+    "kind": "library",
+    "risk": ""
+  },
+  {
+    "service": "gateway",
+    "target": "Go standard crypto",
+    "kind": "library",
+    "risk": ""
+  },
+  {
+    "service": "gateway",
+    "target": "Go standard crypto",
+    "kind": "library",
+    "risk": ""
+  },
+  {
+    "service": "legacy-core",
+    "target": "OpenSSL",
+    "kind": "library",
+    "risk": ""
+  },
+  {
+    "service": "legacy-core",
+    "target": "OpenSSL",
+    "kind": "library",
+    "risk": ""
+  },
+  {
+    "service": "legacy-core",
+    "target": "OpenSSL",
+    "kind": "library",
+    "risk": ""
+  },
+  {
+    "service": "payment-service",
+    "target": "Java JCA (java.security)",
+    "kind": "library",
+    "risk": ""
+  },
+  {
+    "service": "payment-service",
+    "target": "Java JCA (java.security)",
+    "kind": "library",
+    "risk": ""
+  },
+  {
+    "service": "payment-service",
+    "target": "Java JCA (javax.crypto)",
+    "kind": "library",
+    "risk": ""
+  },
+  {
+    "service": "safe-service",
+    "target": "hashlib",
+    "kind": "library",
+    "risk": ""
+  },
+  {
+    "service": "safe-service",
+    "target": "PyCryptodome",
+    "kind": "library",
+    "risk": ""
+  },
+  {
+    "service": "web-client",
+    "target": "Node.js crypto",
+    "kind": "library",
+    "risk": ""
   }
 ]

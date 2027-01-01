@@ -1,0 +1,14 @@
+{
+  "auth-service": "Identity Team",
+  "payment-service": "Payments Team",
+  "gateway": "Platform Team",
+  "legacy-core": "Core Banking Team",
+  "web-client": "Web Team",
+  "safe-service": "Content Team",
+  "modern-rsa": "Platform Team",
+  "modern-ecc": "Platform Team",
+  "legacy-rsa1024": "Payments Team",
+  "pqc.example": "Security Team",
+  "legacy_app": "Core Banking Team",
+  "modern_app": "Web Team"
+}

@@ -1,10 +1,10 @@
 {
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:04eb8dbf-1d23-4da6-ad86-bb5eaff46df1",
+  "serialNumber": "urn:uuid:d32f0112-cdd7-491a-94fe-3e3397154098",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-26T15:57:09.259562+00:00",
+    "timestamp": "2027-01-01T05:33:58.490608+00:00",
     "tools": {
       "components": [
         {
@@ -36,22 +36,22 @@
       "evidence": {
         "occurrences": [
           {
-            "location": "mock-repo\\services\\safe-service\\safe_hash.py",
+            "location": "mock-repo/services\\safe-service\\safe_hash.py",
             "additionalContext": "Safe if key is 256-bit",
             "line": 10
           },
           {
-            "location": "mock-repo\\services\\web-client\\checkout.js",
+            "location": "mock-repo/services\\web-client\\checkout.js",
             "additionalContext": "Safe if key is 256-bit",
             "line": 14
           },
           {
-            "location": "binary-scanner\\samples\\modern_app.bin",
+            "location": "binary-scanner/samples\\modern_app.bin",
             "additionalContext": "AES lookup table found",
             "offset": 64
           },
           {
-            "location": "binary-scanner\\samples\\modern_app.bin",
+            "location": "binary-scanner/samples\\modern_app.bin",
             "additionalContext": "Calls OpenSSL AES-256",
             "offset": 136
           },
@@ -105,12 +105,12 @@
       "evidence": {
         "occurrences": [
           {
-            "location": "mock-repo\\services\\legacy-core\\crypto_util.cpp",
+            "location": "mock-repo/services\\legacy-core\\crypto_util.cpp",
             "additionalContext": "Short key, can be brute-forced",
             "line": 10
           },
           {
-            "location": "mock-repo\\services\\payment-service\\PaymentProcessor.java",
+            "location": "mock-repo/services\\payment-service\\PaymentProcessor.java",
             "additionalContext": "Short key, can be brute-forced",
             "line": 7
           }
@@ -220,37 +220,37 @@
       "evidence": {
         "occurrences": [
           {
-            "location": "mock-repo\\services\\auth-service\\login.py",
+            "location": "mock-repo/services\\auth-service\\login.py",
             "additionalContext": "Broken hash, collisions are easy",
             "line": 7
           },
           {
-            "location": "mock-repo\\services\\gateway\\main.go",
+            "location": "mock-repo/services\\gateway\\main.go",
             "additionalContext": "Broken hash, collisions are easy",
             "line": 4
           },
           {
-            "location": "mock-repo\\services\\gateway\\main.go",
+            "location": "mock-repo/services\\gateway\\main.go",
             "additionalContext": "Broken hash, collisions are easy",
             "line": 10
           },
           {
-            "location": "mock-repo\\services\\web-client\\checkout.js",
+            "location": "mock-repo/services\\web-client\\checkout.js",
             "additionalContext": "Broken hash, collisions are easy",
             "line": 4
           },
           {
-            "location": "binary-scanner\\samples\\legacy_app.bin",
+            "location": "binary-scanner/samples\\legacy_app.bin",
             "additionalContext": "MD5 round constants found",
             "offset": 64
           },
           {
-            "location": "binary-scanner\\samples\\legacy_app.bin",
+            "location": "binary-scanner/samples\\legacy_app.bin",
             "additionalContext": "Calls OpenSSL MD5",
             "offset": 211
           },
           {
-            "location": "binary-scanner\\samples\\legacy_app.bin",
+            "location": "binary-scanner/samples\\legacy_app.bin",
             "additionalContext": "Calls OpenSSL MD5",
             "offset": 219
           }
@@ -288,17 +288,17 @@
       "evidence": {
         "occurrences": [
           {
-            "location": "mock-repo\\services\\gateway\\main.go",
+            "location": "mock-repo/services\\gateway\\main.go",
             "additionalContext": "Broken stream cipher",
             "line": 5
           },
           {
-            "location": "mock-repo\\services\\gateway\\main.go",
+            "location": "mock-repo/services\\gateway\\main.go",
             "additionalContext": "Broken stream cipher",
             "line": 14
           },
           {
-            "location": "mock-repo\\services\\legacy-core\\crypto_util.cpp",
+            "location": "mock-repo/services\\legacy-core\\crypto_util.cpp",
             "additionalContext": "Broken stream cipher",
             "line": 14
           }
@@ -338,27 +338,27 @@
       "evidence": {
         "occurrences": [
           {
-            "location": "mock-repo\\services\\auth-service\\login.py",
+            "location": "mock-repo/services\\auth-service\\login.py",
             "additionalContext": "RSA-1024 is too short, also quantum-vulnerable",
             "line": 11
           },
           {
-            "location": "mock-repo\\services\\legacy-core\\crypto_util.cpp",
+            "location": "mock-repo/services\\legacy-core\\crypto_util.cpp",
             "additionalContext": "RSA-1024 is too short, also quantum-vulnerable",
             "line": 18
           },
           {
-            "location": "mock-repo\\services\\payment-service\\PaymentProcessor.java",
+            "location": "mock-repo/services\\payment-service\\PaymentProcessor.java",
             "additionalContext": "RSA-1024 is too short, also quantum-vulnerable",
             "line": 17
           },
           {
-            "location": "mock-repo\\services\\web-client\\checkout.js",
+            "location": "mock-repo/services\\web-client\\checkout.js",
             "additionalContext": "RSA-1024 is too short, also quantum-vulnerable",
             "line": 8
           },
           {
-            "location": "binary-scanner\\samples\\legacy_app.bin",
+            "location": "binary-scanner/samples\\legacy_app.bin",
             "additionalContext": "RSA identifier found, quantum-vulnerable",
             "offset": 136
           },
@@ -403,17 +403,17 @@
       "evidence": {
         "occurrences": [
           {
-            "location": "mock-repo\\services\\auth-service\\login.py",
+            "location": "mock-repo/services\\auth-service\\login.py",
             "additionalContext": "Deprecated hash, collision attacks exist",
             "line": 15
           },
           {
-            "location": "mock-repo\\services\\legacy-core\\crypto_util.cpp",
+            "location": "mock-repo/services\\legacy-core\\crypto_util.cpp",
             "additionalContext": "Deprecated hash, collision attacks exist",
             "line": 6
           },
           {
-            "location": "mock-repo\\services\\payment-service\\PaymentProcessor.java",
+            "location": "mock-repo/services\\payment-service\\PaymentProcessor.java",
             "additionalContext": "Deprecated hash, collision attacks exist",
             "line": 12
           }
@@ -450,22 +450,22 @@
       "evidence": {
         "occurrences": [
           {
-            "location": "mock-repo\\services\\auth-service\\token_util.py",
+            "location": "mock-repo/services\\auth-service\\token_util.py",
             "additionalContext": "Safe for hashing today",
             "line": 8
           },
           {
-            "location": "mock-repo\\services\\gateway\\main.go",
+            "location": "mock-repo/services\\gateway\\main.go",
             "additionalContext": "Safe for hashing today",
             "line": 6
           },
           {
-            "location": "mock-repo\\services\\gateway\\main.go",
+            "location": "mock-repo/services\\gateway\\main.go",
             "additionalContext": "Safe for hashing today",
             "line": 19
           },
           {
-            "location": "mock-repo\\services\\safe-service\\safe_hash.py",
+            "location": "mock-repo/services\\safe-service\\safe_hash.py",
             "additionalContext": "Safe for hashing today",
             "line": 6
           },
@@ -621,7 +621,7 @@
         "certificateProperties": {
           "subjectName": "CN=legacy-rsa1024",
           "issuerName": "CN=legacy-rsa1024",
-          "notValidAfter": "2027-12-26T00:00:00+00:00",
+          "notValidAfter": "2028-01-01T00:00:00+00:00",
           "certificateFormat": "X.509"
         }
       },
@@ -653,7 +653,7 @@
         "certificateProperties": {
           "subjectName": "CN=modern-ecc",
           "issuerName": "CN=modern-ecc",
-          "notValidAfter": "2027-12-26T00:00:00+00:00",
+          "notValidAfter": "2028-01-01T00:00:00+00:00",
           "certificateFormat": "X.509"
         }
       },
@@ -674,6 +674,239 @@
           "name": "cryptobom-guard:findings",
           "value": "1"
         }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "service/auth-service",
+      "name": "auth-service",
+      "properties": [
+        {
+          "name": "cryptobom-guard:owner",
+          "value": "Identity Team"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "service/gateway",
+      "name": "gateway",
+      "properties": [
+        {
+          "name": "cryptobom-guard:owner",
+          "value": "Platform Team"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "service/legacy-core",
+      "name": "legacy-core",
+      "properties": [
+        {
+          "name": "cryptobom-guard:owner",
+          "value": "Core Banking Team"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "service/legacy-rsa1024",
+      "name": "legacy-rsa1024",
+      "properties": [
+        {
+          "name": "cryptobom-guard:owner",
+          "value": "Payments Team"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "service/legacy_app",
+      "name": "legacy_app",
+      "properties": [
+        {
+          "name": "cryptobom-guard:owner",
+          "value": "Core Banking Team"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "service/modern-ecc",
+      "name": "modern-ecc",
+      "properties": [
+        {
+          "name": "cryptobom-guard:owner",
+          "value": "Platform Team"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "service/modern-rsa",
+      "name": "modern-rsa",
+      "properties": [
+        {
+          "name": "cryptobom-guard:owner",
+          "value": "Platform Team"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "service/modern_app",
+      "name": "modern_app",
+      "properties": [
+        {
+          "name": "cryptobom-guard:owner",
+          "value": "Web Team"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "service/payment-service",
+      "name": "payment-service",
+      "properties": [
+        {
+          "name": "cryptobom-guard:owner",
+          "value": "Payments Team"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "service/pqc.example",
+      "name": "pqc.example",
+      "properties": [
+        {
+          "name": "cryptobom-guard:owner",
+          "value": "Security Team"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "service/safe-service",
+      "name": "safe-service",
+      "properties": [
+        {
+          "name": "cryptobom-guard:owner",
+          "value": "Content Team"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "service/web-client",
+      "name": "web-client",
+      "properties": [
+        {
+          "name": "cryptobom-guard:owner",
+          "value": "Web Team"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "service/auth-service",
+      "dependsOn": [
+        "crypto/algorithm/md5",
+        "crypto/algorithm/rsa",
+        "crypto/algorithm/sha-1",
+        "crypto/algorithm/sha-256"
+      ]
+    },
+    {
+      "ref": "service/gateway",
+      "dependsOn": [
+        "crypto/algorithm/md5",
+        "crypto/algorithm/rc4",
+        "crypto/algorithm/sha-256"
+      ]
+    },
+    {
+      "ref": "service/legacy-core",
+      "dependsOn": [
+        "crypto/algorithm/des",
+        "crypto/algorithm/rc4",
+        "crypto/algorithm/rsa",
+        "crypto/algorithm/sha-1"
+      ]
+    },
+    {
+      "ref": "service/legacy-rsa1024",
+      "dependsOn": [
+        "crypto/algorithm/aes",
+        "crypto/algorithm/rsa",
+        "crypto/algorithm/sha-256",
+        "crypto/certificate/tls-legacy-rsa1024-9445",
+        "crypto/protocol/tlsv1.2"
+      ]
+    },
+    {
+      "ref": "service/legacy_app",
+      "dependsOn": [
+        "crypto/algorithm/md5",
+        "crypto/algorithm/rsa"
+      ]
+    },
+    {
+      "ref": "service/modern-ecc",
+      "dependsOn": [
+        "crypto/algorithm/aes",
+        "crypto/algorithm/ecc",
+        "crypto/algorithm/ecdh",
+        "crypto/algorithm/sha-256",
+        "crypto/certificate/tls-modern-ecc-9444",
+        "crypto/protocol/tlsv1.2"
+      ]
+    },
+    {
+      "ref": "service/modern-rsa",
+      "dependsOn": [
+        "crypto/algorithm/aes",
+        "crypto/algorithm/x25519mlkem768",
+        "crypto/protocol/tlsv1.3"
+      ]
+    },
+    {
+      "ref": "service/modern_app",
+      "dependsOn": [
+        "crypto/algorithm/aes"
+      ]
+    },
+    {
+      "ref": "service/payment-service",
+      "dependsOn": [
+        "crypto/algorithm/des",
+        "crypto/algorithm/rsa",
+        "crypto/algorithm/sha-1"
+      ]
+    },
+    {
+      "ref": "service/pqc.example",
+      "dependsOn": [
+        "crypto/algorithm/aes",
+        "crypto/algorithm/x25519mlkem768",
+        "crypto/protocol/tlsv1.3"
+      ]
+    },
+    {
+      "ref": "service/safe-service",
+      "dependsOn": [
+        "crypto/algorithm/aes",
+        "crypto/algorithm/sha-256"
+      ]
+    },
+    {
+      "ref": "service/web-client",
+      "dependsOn": [
+        "crypto/algorithm/aes",
+        "crypto/algorithm/md5",
+        "crypto/algorithm/rsa"
       ]
     }
   ]
