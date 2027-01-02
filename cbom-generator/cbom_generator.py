@@ -135,7 +135,7 @@ def certificate_components(findings):
     for f in sorted((x for x in findings if "subject" in x), key=lambda x: x["file"]):
         components.append({
             "type": "cryptographic-asset",
-            "bom-ref": f"crypto/certificate/{slug(f['file'])}",
+            "bom-ref": f"crypto/certificate/{slug(f['file'])}/{f.get('chain_position', 0)}",
             "name": f["subject"],
             "cryptoProperties": {
                 "assetType": "certificate",

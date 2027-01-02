@@ -504,13 +504,30 @@ type certInfo struct {
 	issuer  string
 	expires string
 	expired bool
+	chain   []*certInfo // intermediate and root certificates sent by the server
 }
 
+// parseCertificateMessage reads the whole chain: the server certificate first, then its issuers.
 func parseCertificateMessage(body []byte) *certInfo {
 	r := &reader{b: body}
 	list := &reader{b: r.take(r.u24())}
-	der := list.take(list.u24())
-	if r.bad || list.bad || len(der) == 0 {
+	var leaf *certInfo
+	for len(list.b) >= 3 && !list.bad {
+		info := parseOneCertificate(list.take(list.u24()))
+		if info == nil {
+			break
+		}
+		if leaf == nil {
+			leaf = info
+		} else {
+			leaf.chain = append(leaf.chain, info)
+		}
+	}
+	return leaf
+}
+
+func parseOneCertificate(der []byte) *certInfo {
+	if len(der) == 0 {
 		return nil
 	}
 	cert, err := x509.ParseCertificate(der)
@@ -634,6 +651,7 @@ type Finding struct {
 	Expires     string `json:"expires,omitempty"`
 	Expired     *bool  `json:"expired,omitempty"`
 	SNI         string `json:"sni,omitempty"`
+	ChainPos    int    `json:"chain_position,omitempty"` // 0 = server certificate
 }
 
 func analyse(c *connection) []Finding {
@@ -743,6 +761,21 @@ func analyse(c *connection) []Finding {
 			}
 			findings = append(findings, Finding{File: target, Algorithm: cert.sigHash, Risk: risk,
 				Reason: "Certificate signed with " + cert.sigHash})
+		}
+		for i, ca := range cert.chain {
+			caExpired := ca.expired
+			f := Finding{File: target, Algorithm: ca.keyAlgo, Risk: "MEDIUM", KeySize: ca.keySize,
+				Subject: ca.subject, Issuer: ca.issuer, Expires: ca.expires, Expired: &caExpired, ChainPos: i + 1,
+				Reason: fmt.Sprintf("Chain certificate %d uses %s-%d, quantum-vulnerable", i+1, ca.keyAlgo, ca.keySize)}
+			if ca.keyAlgo == "RSA" && ca.keySize < 2048 {
+				f.Risk = "HIGH"
+				f.Reason = fmt.Sprintf("Chain certificate %d uses RSA-%d, too short and quantum-vulnerable", i+1, ca.keySize)
+			}
+			findings = append(findings, f)
+			if ca.sigHash == "MD5" || ca.sigHash == "SHA-1" {
+				findings = append(findings, Finding{File: target, Algorithm: ca.sigHash, Risk: "HIGH",
+					Reason: fmt.Sprintf("Chain certificate %d is signed with %s", i+1, ca.sigHash)})
+			}
 		}
 	}
 	return findings
